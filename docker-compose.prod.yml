@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: ecoeats
+      POSTGRES_PASSWORD: ecoeats_password
+      POSTGRES_DB: ecoeats_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_prod:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: postgres://ecoeats:ecoeats_password@db:5432/ecoeats_db
+      JWT_SECRET: ecoeats_super_secret_key_prod
+      NODE_ENV: production
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:3001
+      NODE_ENV: production
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data_prod:

@@ -1,0 +1,15 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# On copie uniquement les fichiers nécessaires pour installer les dépendances
+COPY package*.json ./
+
+RUN npm install
+
+# Le code source sera monté en volume, on n'a pas besoin de COPY . .
+
+EXPOSE 3000
+
+# Commande de développement avec hot-reload
+CMD ["npm", "run", "dev"]
