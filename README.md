@@ -80,7 +80,7 @@ npm run dev:memory
 
 - **Admin** : `admin@ecoeats.fr`
 - **Restaurateur** : `contact@gastronomie-bio.fr`
-- **Livreur** : `luc.martin@livreur.ecoeats.fr`
+- **Livreur Expert** : `luc.martin@livreur.ecoeats.fr`
 - **Client** : `jean.dupont@client.ecoeats.fr`
 
 ---

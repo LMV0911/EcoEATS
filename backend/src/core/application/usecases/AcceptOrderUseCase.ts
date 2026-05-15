@@ -18,7 +18,7 @@ export class AcceptOrderUseCase {
             o.customerId === courierUserId
         );
 
-        const isExpert = user.email.includes('expert') || user.email === 'luc.martin@livreur.ecoeats.fr';
+        const isExpert = user.courierLevel === 'expert';
         
         if (activeDeliveries.length >= 1 && !isExpert) {
             return fail('Un livreur standard ne peut accepter qu’une seule livraison à la fois.');

@@ -11,6 +11,7 @@ interface DeliveryOfferCardProps {
     courierLocation: { lat: number; lng: number };
     vehicle: 'bike' | 'car' | 'scooter';
     hasActiveDelivery: boolean;
+    isExpert: boolean;
     onAccept: (id: string) => void;
     onComplete: (id: string) => void;
 }
@@ -20,9 +21,11 @@ export const DeliveryOfferCard: React.FC<DeliveryOfferCardProps> = ({
     courierLocation,
     vehicle,
     hasActiveDelivery,
+    isExpert,
     onAccept,
     onComplete
 }) => {
+    const isBlocked = hasActiveDelivery && !isExpert;
     return (
         <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -60,17 +63,20 @@ export const DeliveryOfferCard: React.FC<DeliveryOfferCardProps> = ({
                 <div>
                     <button 
                         onClick={() => onAccept(order.id)}
-                        disabled={hasActiveDelivery}
+                        disabled={isBlocked}
                         className={`w-full py-4 rounded-2xl font-black transition-transform shadow-xl ${
-                            hasActiveDelivery 
+                            isBlocked 
                             ? 'bg-white/20 text-white/50 cursor-not-allowed' 
                             : 'bg-white text-black hover:bg-white/90 active:scale-95'
                         }`}
                     >
                         ACCEPTER LA LIVRAISON
                     </button>
-                    {hasActiveDelivery && (
+                    {isBlocked && (
                         <p className="text-red-400 text-xs text-center mt-2">Vous devez d&apos;abord terminer votre livraison en cours.</p>
+                    )}
+                    {hasActiveDelivery && isExpert && (
+                        <p className="text-yellow-400 text-xs text-center mt-2 font-bold">★ Expert — Cumul possible si même restaurant</p>
                     )}
                 </div>
             ) : (

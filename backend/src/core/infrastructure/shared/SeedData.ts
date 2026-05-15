@@ -41,6 +41,7 @@ export const SEED_USERS: User[] = [
     phone: "+33655443322",
     role: "courier",
     isActive: true,
+    courierLevel: "expert",
   },
   {
     id: "6",
@@ -48,6 +49,7 @@ export const SEED_USERS: User[] = [
     phone: "+33699887766",
     role: "courier",
     isActive: true,
+    courierLevel: "standard",
   },
   {
     id: "7",
@@ -69,6 +71,7 @@ export const SEED_USERS: User[] = [
     phone: "+33688888888",
     role: "courier",
     isActive: true,
+    courierLevel: "expert",
   },
 ];
 

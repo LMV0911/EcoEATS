@@ -79,6 +79,7 @@ export interface User {
   phone?: string;
   role: "customer" | "courier" | "restaurant_admin" | "staff" | "admin";
   isActive: boolean;
+  courierLevel?: "standard" | "expert";
 }
 
 export interface Restaurant {
